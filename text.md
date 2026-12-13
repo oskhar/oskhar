@@ -1,183 +1,131 @@
-18:43:10.023 WARN o.h.e.j.s.SqlExceptionHelper - SQL Error: 0, SQLState: 08003
-18:43:10.023 ERROR o.h.e.j.s.SqlExceptionHelper - FixedDeposits_HikariCP - Connection is not available, request timed out after 10009ms (total=0, active=0, idle=0, waiting=0)
-18:43:10.023 ERROR o.h.e.j.s.SqlExceptionHelper - This connection has been closed.
-18:43:10.047 ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
-org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [FixedDeposits_HikariCP - Connection is not available, request timed out after 10009ms (total=0, active=0, idle=0, waiting=0)] [n/a]
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:278)
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:256)
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:241)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:560)
-	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
-	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:343)
-	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:160)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
-	at jdk.proxy2/jdk.proxy2.$Proxy246.findIdByApprovalStatus(Unknown Source)
-	at com.ocbc.ms.deposit.scheduler.TdoAuthorisedTransactionScheduler.publishAuthorisedTransactions(TdoAuthorisedTransactionScheduler.java:45)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
-	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
-	at io.opentelemetry.instrumentation.spring.autoconfigure.internal.instrumentation.scheduling.SpringSchedulingInstrumentationAspect.execution(SpringSchedulingInstrumentationAspect.java:84)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
-	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
-	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:173)
-	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
-	at com.ocbc.ms.deposit.scheduler.TdoAuthorisedTransactionScheduler$$SpringCGLIB$$0.publishAuthorisedTransactions(<generated>)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
-	at io.micrometer.observation.Observation.observe(Observation.java:498)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
-	at org.springframework.scheduling.config.Task$OutcomeTrackingRunnable.run(Task.java:87)
-	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
-	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:317)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [FixedDeposits_HikariCP - Connection is not available, request timed out after 10009ms (total=0, active=0, idle=0, waiting=0)] [n/a]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:51)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.resource.jdbc.internal.LogicalConnectionManagedImpl.acquireConnectionIfNeeded(LogicalConnectionManagedImpl.java:129)
-	at org.hibernate.resource.jdbc.internal.LogicalConnectionManagedImpl.getPhysicalConnection(LogicalConnectionManagedImpl.java:156)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl.connection(StatementPreparerImpl.java:56)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl$4.doPrepare(StatementPreparerImpl.java:151)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl$StatementPreparationTemplate.prepareStatement(StatementPreparerImpl.java:180)
-	at org.hibernate.engine.jdbc.internal.StatementPreparerImpl.prepareQueryStatement(StatementPreparerImpl.java:153)
-	at org.hibernate.sql.exec.internal.StandardStatementCreator.createStatement(StandardStatementCreator.java:49)
-	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:236)
-	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:172)
-	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:74)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:355)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:137)
-	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
-	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
-	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
-	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
-	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:364)
-	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
-	at org.hibernate.query.Query.getResultList(Query.java:120)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.orm.jpa.SharedEntityManagerCreator$DeferredQueryInvocationHandler.invoke(SharedEntityManagerCreator.java:419)
-	at jdk.proxy2/jdk.proxy2.$Proxy335.getResultList(Unknown Source)
-	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:132)
-	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:95)
-	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
-	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
-	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
-	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
-	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
-	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
-	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
-	... 39 common frames omitted
-Caused by: java.sql.SQLTransientConnectionException: FixedDeposits_HikariCP - Connection is not available, request timed out after 10009ms (total=0, active=0, idle=0, waiting=0)
-	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:714)
-	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:184)
-	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:142)
-	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:127)
-	at io.opentelemetry.instrumentation.jdbc.datasource.OpenTelemetryDataSource.wrapCall(OpenTelemetryDataSource.java:163)
-	at io.opentelemetry.instrumentation.jdbc.datasource.OpenTelemetryDataSource.getConnection(OpenTelemetryDataSource.java:94)
-	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
-	at org.hibernate.internal.NonContextualJdbcConnectionAccess.obtainConnection(NonContextualJdbcConnectionAccess.java:46)
-	at org.hibernate.resource.jdbc.internal.LogicalConnectionManagedImpl.acquireConnectionIfNeeded(LogicalConnectionManagedImpl.java:126)
-	... 78 common frames omitted
-Caused by: org.postgresql.util.PSQLException: This connection has been closed.
-	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1050)
-	at org.postgresql.jdbc.PgConnection.setNetworkTimeout(PgConnection.java:1791)
-	at com.zaxxer.hikari.pool.PoolBase.setNetworkTimeout(PoolBase.java:582)
-	at com.zaxxer.hikari.pool.PoolBase.isConnectionDead(PoolBase.java:174)
-	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:166)
-	... 85 common frames omitted
-18:43:15.017 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:43:30.013 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:43:45.009 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:44:00.010 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:44:15.013 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:44:30.006 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:44:45.013 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:45:00.001 INFO c.o.m.d.s.TdoAuthorisedTransactionScheduler - [TdoAuthorisedTransactionScheduler] start
-18:45:02.968 WARN c.z.h.p.PoolBase - FixedDeposits_HikariCP - Failed to validate connection org.postgresql.jdbc.PgConnection@30562805 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
-18:45:10.014 WARN o.h.e.j.s.SqlExceptionHelper - SQL Error: 0, SQLState: 08003
-18:45:10.014 ERROR o.h.e.j.s.SqlExceptionHelper - FixedDeposits_HikariCP - Connection is not available, request timed out after 10010ms (total=0, active=0, idle=0, waiting=0)
-18:45:10.014 ERROR o.h.e.j.s.SqlExceptionHelper - This connection has been closed.
-18:45:10.014 ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
-org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [FixedDeposits_HikariCP - Connection is not available, request timed out after 10010ms (total=0, active=0, idle=0, waiting=0)] [n/a]
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:278)
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:256)
-	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:241)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:560)
-	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
-	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:343)
-	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:160)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
-	at jdk.proxy2/jdk.proxy2.$Proxy246.findIdByApprovalStatus(Unknown Source)
-	at com.ocbc.ms.deposit.scheduler.TdoAuthorisedTransactionScheduler.publishAuthorisedTransactions(TdoAuthorisedTransactionScheduler.java:45)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
-	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
-	at io.opentelemetry.instrumentation.spring.autoconfigure.internal.instrumentation.scheduling.SpringSchedulingInstrumentationAspect.execution(SpringSchedulingInstrumentationAspect.java:84)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
-	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
-	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:173)
-	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
-	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
-	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
-	at com.ocbc.ms.deposit.scheduler.TdoAuthorisedTransactionScheduler$$SpringCGLIB$$0.publishAuthorisedTransactions(<generated>)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
-	at io.micrometer.observation.Observation.observe(Observation.java:498)
-	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
-	at org.springframework.scheduling.config.Task$OutcomeTrackingRunnable.run(Task.java:87)
-	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
-	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
-	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:317)
-	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
-	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection [FixedDeposits_HikariCP - Connection is not available, request timed out after 10010ms (total=0, active=0, idle=0, waiting=0)] [n/a]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:51)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.resource.jdbc.internal.LogicalConnectionManagedImpl.acquireConnectionIfNeeded(LogicalConnectionManagedImpl.java:129)
-	at org.hibernate.resource.jdbc.internal.LogicalConnectionManagedImpl.getPhysicalConnection(LogicalConnectionManagedImpl.java:156)
-	at org.hibernate.engine.jdbc.internal.StatementPrepare
+Untuk kebutuhan audit, lebih cocok menggunakan `psql.exe` yang sudah tersedia di PostgreSQL Portable, bukan `pg_dump.exe`.
+
+Kamu hanya membutuhkan informasi tabel, nama kolom, dan seluruh isi data. Jadi, kita bisa menghilangkan DDL, index, constraint, trigger, ownership, privilege, serta sintaks `INSERT` yang tidak diperlukan.
+
+Output cukup berupa file `.txt` dengan isi data berformat CSV agar ringan dan mudah dibaca, tanpa perlu aplikasi database untuk membukanya.
+
+## **1. Command siap copy-paste**
+
+Buka **Windows PowerShell**, bukan CMD, kemudian copy-paste seluruh command berikut:
+
+```
+cd "C:\Users\muhamad.mubarok\Documents\postgresql-18.7-4-windows-x64-binaries\pgsql\bin"
+
+$env:PGPASSWORD = "Testing1"
+$env:PGCLIENTENCODING = "UTF8"
+
+@'
+BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+
+SET LOCAL TIME ZONE 'Asia/Jakarta';
+SET LOCAL row_security = off;
+
+SELECT
+    format('SELECT %L AS "TABLE"', n.nspname || '.' || c.relname),
+    format('COPY (SELECT * FROM ONLY %I.%I) TO STDOUT WITH (FORMAT CSV, HEADER TRUE)', n.nspname, c.relname)
+FROM pg_catalog.pg_class c
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'bill_payment_corp_id'
+AND c.relkind IN ('r', 'p')
+ORDER BY c.relname
+\gexec
+
+COMMIT;
+'@ | .\psql.exe `
+    -h 10.174.6.179 `
+    -p 5432 `
+    -U velo `
+    -d transactions `
+    -X -w -q --csv `
+    -v ON_ERROR_STOP=1 `
+    -o "C:\Users\muhamad.mubarok\Documents\bill_payment_corp_id_audit.txt" `
+    -f -
+
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "Export selesai."
+} else {
+    Write-Host "Export gagal. Periksa error, file mungkin tidak lengkap."
+}
+
+Remove-Item Env:PGPASSWORD
+```
+
+Command tersebut otomatis menggunakan password tanpa meminta input tambahan. `COPY TO STDOUT` digunakan untuk mengekspor data secara langsung, sedangkan `\gexec` menjalankan query ekspor untuk setiap tabel secara otomatis.
+
+PostgreSQL+1
+
+## **2. Contoh hasil export**
+
+File `bill_payment_corp_id_audit.txt` akan memiliki format seperti berikut (data ilustrasi):
+
+```
+TABLE
+bill_payment_corp_id.customers
+id,name,status,created_at
+1,Andi,ACTIVE,2026-12-01
+2,Budi,ACTIVE,2026-12-02
+3,Rudi,INACTIVE,2026-12-03
+TABLE
+bill_payment_corp_id.transactions
+id,customer_id,amount,status
+1,1,150000,SUCCESS
+2,2,250000,PENDING
+3,1,500000,FAILED
+TABLE
+bill_payment_corp_id.payment_methods
+id,code,name
+1,VA,Virtual Account
+2,TRF,Bank Transfer
+```
+
+Lokasi hasil export:
+
+```
+C:\Users\muhamad.mubarok\Documents\bill_payment_corp_id_audit.txt
+```
+
+## **3. Informasi yang diekspor**
+
+Nama schema
+
+Seluruh nama tabel
+
+Seluruh nama kolom
+
+Seluruh isi data
+
+Header kolom pada tabel kosong
+
+CREATE TABLE
+
+INSERT INTO
+
+ALTER TABLE
+
+Index dan constraint
+
+Trigger dan function
+
+Ownership dan privilege
+
+Tipe data kolom
+
+## **4. Keamanan saat export**
+
+Command ini sudah menggunakan beberapa konfigurasi yang sesuai untuk audit:
+
+|Konfigurasi|Manfaat|
+|---|---|
+|`READ ONLY`|Tidak melakukan perubahan data|
+|`REPEATABLE READ`|Menggunakan snapshot data yang konsisten|
+|`COPY TO STDOUT`|Ekspor efisien tanpa sintaks SQL berulang|
+|`UTF8`|Mendukung karakter Unicode|
+|`Asia/Jakarta`|Menyesuaikan timezone koneksi|
+|`ON_ERROR_STOP`|Menghentikan proses jika terjadi error|
+|`row_security = off`|Mencegah hasil audit diam-diam terfilter oleh RLS|
+
+**Catatan:** Saya tetap mengasumsikan `bill_payment_corp_id` adalah schema di database `transactions`. Ekspor mencakup tabel biasa dan tabel partisi, bukan view. Saya belum menguji command ini terhadap server kamu secara langsung.
+
+Karena ini merupakan database transaksi, pastikan file audit disimpan di lokasi yang memiliki akses terbatas. Password juga akan tersimpan dalam history PowerShell meskipun environment variable sudah dihapus.
+
+Format ini jauh lebih minimalis daripada `pg_dump` biasa dan sesuai untuk kebutuhan audit maupun analisis data tanpa harus melakukan restore database.
