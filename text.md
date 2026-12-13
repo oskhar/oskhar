@@ -1,1 +1,109 @@
-11-12, 14-16, 50, 53-54, 58-59, 61-64, 67-68, 74, 77-78, 81-84, 87, 91-93, 96, 99, 106-108, 110-111, 113-114, 116, 118-119, 121-130, 132, 135, 140, 143-144, 162, 171-173, 175-178, 187, 190-191, 194-195, 199, 203-208, 210-211, 214, 219-220, 222-224, 226, 230, 235, 237, 239, 241-242, 247, 249, 251-255, 273-275, 282-286, 288-289, 292-293, 299-300, 302-305, 307, 315, 319-322, 325-327, 329, 331-333, 338, 341, 343, 345-353, 357, 360, 362-363, 367-368, 385-386, 388, 391, 395, 398-400, 402, 411-412, 415-416, 433-434, 443, 446-450, 454, 459-461, 463-464, 481, 491-492, 494-497, 499, 507-509, 511, 529, 532, 534, 538-539, 542-545, 552, 554-557, 560, 562, 568, 570-571, 573-579, 581, 587-588, 592, 594, 602-603, 605-607, 610, 619, 621-624, 644, 650-651, 653, 655-656, 662, 664, 666-667, 669-672, 674, 677, 681, 683-684, 688, 693-694, 697, 699, 701-702, 704, 706, 710, 714-720, 737, 746-749, 751-753, 763-764, 766-769, 777-779, 781, 783, 785-786, 793, 795-801, 808-810, 813, 817, 823, 825-828, 831-832, 834, 843-848, 865, 867, 873-874, 876, 878-883, 886, 890-893, 897, 899, 905, 907, 909, 911, 915, 922, 924-931, 933, 935, 941, 943, 946-947, 955-959, 966, 969-970, 972, 974-977, 979, 981-990, 996, 1001-1004, 1006, 1008, 1041, 1049-1052, 1054-1057, 1059, 1064, 1067, 1069, 1072, 1077, 1082-1085, 1088-1089, 1092, 1098-1100, 1102-1103, 1105, 1107, 1109, 1115-1118, 1123, 1130, 1132-1133, 1135-1136, 1142, 1147-1150, 1153, 1157-1158, 1162-1163, 1165-1166, 1169, 1171, 1178-1185, 1188-1189, 1195-1197, 1199, 1203, 1210, 1212-1214, 1216, 1219, 1226-1232, 1236, 1242-1246, 1248-1249, 1252, 1254-1255, 1258-1264, 1269, 1271, 1273-1274, 1277-1279, 1284, 1287, 1290-1291, 1293-1294, 1296, 1306-1311, 1313-1314, 1320, 1322-1323, 1330, 1332, 1339-1342, 1348, 1354, 1358, 1360, 1364, 1367, 1370, 1372-1373, 1375-1376
+Berdasarkan connection JDBC yang kamu berikan, konfigurasi PostgreSQL-nya adalah:
+
+|Parameter|Nilai|
+|---|---|
+|Host|`10.174.6.179`|
+|Port|`5432`|
+|Database|`transactions`|
+|Schema (asumsi)|`bill_payment_corp_id`|
+|Username|`velo`|
+|Format backup|`.sql` (Plain SQL)|
+|PostgreSQL Client|18.7 Portable|
+
+**Perhatikan:** berdasarkan JDBC URL, nama database sebenarnya adalah `transactions`. Saya mengasumsikan `bill_payment_corp_id` merupakan schema di dalam database tersebut.
+
+## **1. Backup melalui Windows CMD**
+
+Buka CMD, kemudian jalankan:
+
+```
+cd /d "C:\Users\muhamad.mubarok\Documents\postgresql-18.7-4-windows-x64-binaries\pgsql\bin"
+```
+
+Cek apakah executable berfungsi:
+
+```
+pg_dump.exe --version
+```
+
+Kemudian jalankan full backup schema beserta datanya:
+
+```
+pg_dump.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -n bill_payment_corp_id -F p -v -W -f "C:\Users\muhamad.mubarok\Documents\bill_payment_corp_id.sql"
+```
+
+Masukkan password ketika diminta. Password memang tidak akan terlihat saat diketik.
+
+## **2. Command backup yang direkomendasikan**
+
+Jika backup akan digunakan untuk restore ke PostgreSQL lain, gunakan:
+
+```
+pg_dump.exe ^
+  --host=10.174.6.179 ^
+  --port=5432 ^
+  --username=velo ^
+  --dbname=transactions ^
+  --schema=bill_payment_corp_id ^
+  --format=plain ^
+  --no-owner ^
+  --no-privileges ^
+  --strict-names ^
+  --verbose ^
+  --password ^
+  --file="C:\Users\muhamad.mubarok\Documents\bill_payment_corp_id.sql"
+```
+
+|Parameter|Fungsi|
+|---|---|
+|`--schema`|Hanya backup schema yang ditentukan|
+|`--format=plain`|Menghasilkan file SQL|
+|`--no-owner`|Mengabaikan kepemilikan objek asli|
+|`--no-privileges`|Mengabaikan konfigurasi GRANT dan REVOKE|
+|`--strict-names`|Memastikan schema yang ditentukan ditemukan|
+|`--verbose`|Menampilkan progres backup|
+|`--password`|Meminta password secara interaktif|
+
+Hapus `--no-owner` dan `--no-privileges` apabila ingin mempertahankan konfigurasi ownership dan privilege aslinya.
+
+## **3. Variasi command backup**
+
+**Struktur saja, tanpa data:**
+
+```
+pg_dump.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -n bill_payment_corp_id --schema-only -F p -v -W -f "schema_only.sql"
+```
+
+**Data saja, tanpa struktur:**
+
+```
+pg_dump.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -n bill_payment_corp_id --data-only -F p -v -W -f "data_only.sql"
+```
+
+**Seluruh database transactions, termasuk semua schema:**
+
+```
+pg_dump.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -F p -v -W -f "transactions.sql"
+```
+
+## **4. Verifikasi sebelum backup**
+
+Jalankan SQL berikut di DBeaver untuk memastikan nama database, versi server, dan keberadaan schema:
+
+```
+SELECT current_database(), version();
+
+SELECT schema_name
+FROM information_schema.schemata
+WHERE schema_name = 'bill_payment_corp_id';
+```
+
+Setelah backup selesai, cek exit code melalui CMD:
+
+```
+echo %ERRORLEVEL%
+```
+
+Jika hasilnya `0`, proses dump berhasil.
+
+**Catatan keamanan:** saya sengaja tidak memasukkan password secara langsung ke command agar tidak tersimpan dalam command history. Backup schema juga belum tentu menyertakan dependency dari schema lain. Untuk memastikan backup layak digunakan sebagai recovery, tetap lakukan test restore pada database terpisah.
