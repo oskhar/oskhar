@@ -1,19 +1,39 @@
-Karena kamu menggunakan **Git Bash di Windows**, sintaks `$env:PGPASSWORD` milik PowerShell memang tidak akan berfungsi. Gunakan environment variable dengan sintaks Bash dan path Windows dalam format `/c/Users/...`.
+Error tersebut terjadi karena ada **karakter tersembunyi (**`\302\203`**) sebelum** `PGPASSWORD` yang kemungkinan terbawa saat copy-paste ke Git Bash.
 
-## **Command siap copy-paste ke Git Bash**
+Selain itu, terdapat typo `PPGPASSWORD`, seharusnya `PGPASSWORD`. Ini bukan masalah koneksi PostgreSQL.
+
+Supaya lebih aman, pisahkan deklarasi environment variable dengan command eksekusi.
+
+### **1. Atur environment variable**
+
+Ketik manual kedua command berikut di Git Bash:
 
 ```
-cd "/c/Users/muhamad.mubarok/Documents/postgresql-18.7-4-windows-x64-binaries/pgsql/bin"
+export PGPASSWORD='Testing1'
+export PGCLIENTENCODING='UTF8'
+```
 
-PGPASSWORD='Testing1' PGCLIENTENCODING=UTF8 ./psql.exe \
-  -h 10.174.6.179 \
-  -p 5432 \
-  -U velo \
-  -d transactions \
-  -X -w -q -A -t \
-  -v ON_ERROR_STOP=1 \
-  > "/c/Users/muhamad.mubarok/Documents/bill_payment_corp_id_audit.txt" <<'SQL'
+### **2. Tes koneksi PostgreSQL**
 
+```
+./psql.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -w -c "SELECT current_database(), current_user;"
+```
+
+Jika berhasil, hasilnya seperti ini:
+
+```
+ current_database | current_user
+------------------+--------------
+ transactions     | velo
+(1 row)
+```
+
+### **3. Jalankan export database untuk audit**
+
+Copy-paste seluruh blok berikut. Saya juga menyederhanakan command menjadi satu baris eksekusi agar tidak bermasalah dengan karakter backslash.
+
+```
+./psql.exe -h 10.174.6.179 -p 5432 -U velo -d transactions -X -w -q -A -t -v ON_ERROR_STOP=1 > "$HOME/Documents/bill_payment_corp_id_audit.txt" <<'SQL'
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
 SET LOCAL TIME ZONE 'Asia/Jakarta';
@@ -38,59 +58,30 @@ SQL
 
 if [ $? -eq 0 ]; then
     echo "Export berhasil!"
+    ls -lh "$HOME/Documents/bill_payment_corp_id_audit.txt"
 else
-    echo "Export gagal! File mungkin tidak lengkap."
+    echo "Export gagal!"
 fi
 ```
 
-Password otomatis digunakan tanpa prompt dan environment variable tersebut hanya berlaku selama proses `psql.exe` berjalan.
-
-## **Contoh hasil export**
+### **4. Hapus password dari environment setelah selesai**
 
 ```
-TABLE: bill_payment_corp_id.customers
-id,name,status
-1,Andi,ACTIVE
-2,Budi,INACTIVE
-TABLE: bill_payment_corp_id.transactions
-id,customer_id,amount,status
-1,1,150000,SUCCESS
-2,2,250000,FAILED
-TABLE: bill_payment_corp_id.payment_methods
-id,code,name
-1,VA,Virtual Account
-2,TRF,Bank Transfer
+unset PGPASSWORD
 ```
 
-## **Lokasi dan ukuran file**
-
-Untuk memeriksa apakah file berhasil dibuat:
+### **5. Lokasi hasil export**
 
 ```
-ls -lh "/c/Users/muhamad.mubarok/Documents/bill_payment_corp_id_audit.txt"
+C:\Users\muhamad.mubarok\Documents\bill_payment_corp_id_audit.txt
 ```
 
-Untuk membuka hasil export menggunakan Notepad:
+Untuk membuka hasilnya langsung:
 
 ```
-notepad.exe "C:/Users/muhamad.mubarok/Documents/bill_payment_corp_id_audit.txt"
+notepad.exe "$HOME/Documents/bill_payment_corp_id_audit.txt"
 ```
 
-## **Karakteristik export**
+**Catatan:** Pastikan saat paste tidak ikut menyalin karakter `$` dari terminal. Gunakan `Shift + Insert` atau klik kanan → Paste di Git Bash.
 
-- Otomatis mendeteksi seluruh tabel dalam schema `bill_payment_corp_id`.
-    
-- Mengekspor nama tabel, nama kolom, dan seluruh data.
-    
-- Tidak menyertakan sintaks SQL, DDL, index, constraint, maupun metadata tambahan.
-    
-- Tidak membutuhkan installer atau dependency tambahan selain PostgreSQL Portable yang sudah tersedia.
-    
-- Menggunakan transaksi read-only dengan snapshot konsisten.
-    
-- Password tidak perlu dimasukkan secara manual.
-    
-- Tidak melakukan perubahan pada database.
-    
-
-**Catatan:** command ini belum diuji langsung pada server kamu. View dan partisi yang berada di luar schema target tidak disertakan. Jika akun tidak memiliki izin membaca seluruh data, termasuk karena kebijakan RLS, proses akan berhenti dengan error. Password juga dapat tersimpan dalam history Git Bash, jadi amankan kredensial dan file hasil audit tersebut.
+Saya tetap menggunakan asumsi bahwa `bill_payment_corp_id` adalah schema di dalam database `transactions`. Command bersifat read-only dan tidak mengubah data, tetapi tetap membutuhkan izin SELECT pada seluruh tabel target. Password yang diketik langsung juga dapat tersimpan dalam shell history.
