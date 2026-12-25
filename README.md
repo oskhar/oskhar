@@ -1,52 +1,72 @@
-## Hi 👋🏼, I'm Oskhar<a href="https://api.whatsapp.com/send?phone=6281386380481">&nbsp;&nbsp;<img width="22" src="docs/img/massage.svg"></img></a>
+![Muhamad Oskhar Mubarok — Software Engineer specializing in backend systems and cross-border payments](assets/profile.svg)
 
-Software Engineer | Backend Engineer based in Cengkareng, West Jakarta, Indonesia.
+<p align="center">
+  <a href="https://oskhar.github.io"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="CV_Oskhar.pdf"><strong>CV (PDF)</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/oskhar">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="mailto:muhamadoskharm@gmail.com">Email</a> &nbsp; · &nbsp;
+  <a href="https://wa.me/6281386380481">WhatsApp</a>
+</p>
 
-📍 Cengkareng, West Jakarta, Indonesia · 📱 +62 81386380481 · ✉️ muhamadoskharm@gmail.com · 🔗 [LinkedIn](https://www.linkedin.com/in/oskhar)
+## Hi, I’m Oskhar
 
-I build and maintain enterprise, banking, transportation, retail, government, and AI-integrated systems. I have 3+ years of experience working with backend services, REST APIs, microservices, event-driven architecture, and production systems.
+I’m a backend engineer based in **West Jakarta, Indonesia**, with **3+ years** of experience building APIs, integrating services, and keeping production systems running.
 
-- 🔭 Currently: Software Engineer at **PT Bank OCBC NISP Tbk** (through Abishar), working on enterprise B2B/corporate cross-border transaction systems (Jun 2026 - Present).
-- 🧑‍🏫 Also: Informatics Teacher at **PT GANESHA OPERATION** (Dec 2026 - Present), part-time after working.
-- 🏢 Previously: Backend Engineer at **PT Garuda Maintenance Facility AeroAsia Tbk** (via PT Nuxatech), serving as primary backend engineer/PIC for CAPEX, OPEX, G-SMART, and OCX 2.0 (Jan 2026 - May 2026).
-- 🌱 I also enjoy teaching and sharing practical software engineering knowledge (formerly Teacher at GDGoC UIN Jakarta).
-- 📝 I write about programming at [dev.to/oskhar](https://dev.to/oskhar).
-- 🎥 I share programming content on [YouTube](https://www.youtube.com/@grtrick__).
-- 🌐 Portfolio: [oskhar.github.io](https://oskhar.github.io)
+At **Bank OCBC NISP**, I work on cross-border payments for corporate customers. One problem I solve is how to validate a transfer when the required account format, clearing code, and cut-off time all depend on its destination.
 
-### 💼 Experience Highlights
+After work, I teach **Informatics at Ganesha Operation**, a part-time role I started in December 2026. I help students break problems into logical steps and apply those steps to computing problems. I also share programming notes on [DEV](https://dev.to/oskhar) and videos on [YouTube](https://www.youtube.com/@grtrick__).
 
-- **Banking (OCBC NISP):** Enterprise cross-border transaction flows for B2B/corporate transactions spanning multiple countries, banking entities, and regional payment infrastructures; ISO 20022 international banking messaging standards, Swift Code and Local Clearing Code mapping, transaction cut-off time rules, forex/FX transaction flows, multi-invoice handling, and multilingual localization.
-- **Enterprise/Aviation (GMF AeroAsia):** NestJS services, PostgreSQL data models, REST APIs, system integrations, approval flows, Kafka-based event-driven communication, Docker environments, Jenkins pipelines, and production troubleshooting across CAPEX, OPEX, G-SMART, and OCX 2.0.
-- **AI & Monitoring (Savanah Alvan Maksima):** Golang/NestJS/FastAPI services, real-time data processing, AI integrations, observability, and Linux/Docker deployments — Video Management System, TransJakarta Driver Monitoring System, and ERP platform.
-- **Internship (Ghina Multiprima):** Backend services and APIs for a centralized infrastructure & application monitoring system using Python, FastAPI, Express.js, and Java (Apr 2025 - Jul 2025).
-- **Product Delivery (Toko Muvie / Kelurahan Priuk):** End-to-end web systems from API/database design to deployment — a multi-branch Point of Sale & Inventory Management System (Toko Muvie) and a public health platform for stunting prevention with WHO Z-Score assessment (Kelurahan Priuk).
-- **Teaching (PT GANESHA OPERATION):** Structured Informatics lessons after regular working hours, mentoring logical thinking, computational fundamentals, and practical problem-solving (Dec 2026 - Present).
+## Selected work
 
-### 🌐 Tech Stack
+### Bank OCBC NISP · Corporate banking
+**Software Engineer** via Abishar · Jun 2026 – Present
 
-[![GO LANG](./docs/img/Language/candy_img/go.svg)](https://github.com/oskhar?tab=repositories&language=go)
-[![JAVA](./docs/img/Language/candy_img/java.svg)](https://github.com/oskhar?tab=repositories&language=java)
-[![JAVASCRIPT](./docs/img/Language/candy_img/javascript.svg)](https://github.com/oskhar?tab=repositories&language=javascript)
-[![PYTHON](./docs/img/Language/candy_img/python.svg)](https://github.com/oskhar?tab=repositories&language=python)
-[![PHP](./docs/img/Language/candy_img/php3.svg)](https://github.com/oskhar?tab=repositories&language=php)
-[![REACT](./docs/img/Language/candy_img/react.svg)](https://github.com/oskhar?tab=repositories&language=react)
-[![VUE](./docs/img/Language/candy_img/vue.svg)](https://github.com/oskhar?tab=repositories&language=vue)
-[![CSS](./docs/img/Language/candy_img/css.svg)](https://github.com/oskhar?tab=repositories&language=css)
-[![C](./docs/img/Language/candy_img/csrc.svg)](https://github.com/oskhar?tab=repositories&language=c)
-[![ASSEMBLY](./docs/img/Language/candy_img/assembly.svg)](https://github.com/oskhar?tab=repositories&language=assembly)
-[![JUPYTER](./docs/img/Language/candy_img/jupyter.svg)](https://github.com/oskhar?tab=repositories&q=&type=&language=jupyter+notebook&sort=)
-[![MATLAB](./docs/img/Language/candy_img/octave.svg)](https://github.com/oskhar?tab=repositories&language=matlab)
+- Implemented routing and validation for overseas transfers, including SWIFT and local clearing codes, supporting documents, and multiple invoices.
+- Built fee APIs and worked on foreign exchange flows and ISO 20022 messaging requirements.
+- Connected time deposit rollover requests to the core banking system and implemented submission and approval workflows.
 
-**Also experienced with:** Golang, Java, TypeScript, JavaScript, PHP, Python, Spring Boot, NestJS, Node.js/Express.js, Laravel, FastAPI, Fiber, REST APIs, Microservices, Event-Driven Architecture, PostgreSQL, MySQL, Redis, Apache Kafka, Docker, Jenkins, GitHub Actions, Linux, Apache Web Server, KVM Virtualization, CI/CD, Git, GitHub, Jira, Agile, System Design, Database Design, Performance Optimization, Production Support, React, Vue.js, Vuetify.
+### GMF AeroAsia · Aviation finance
+**Backend Engineer** via PT Nuxatech · Jan – May 2026
 
-### 🎓 Education
+As the primary backend engineer for **CAPEX, OPEX, G-SMART, and OCX 2.0**, I built budget checks and approval workflows with NestJS and PostgreSQL. I also integrated services through Kafka, managed Jenkins deployments, and investigated production incidents.
 
-- **UIN Jakarta** — Bachelor of Informatics Engineering (Sep 2022 - May 2026)
-  - Thesis: *Multi-Dimensional Evaluation of Modern Backend Architecture Patterns in Data-Intensive Applications* — compared a monolith baseline with a hybrid microservices, CQRS, and Event Sourcing architecture across performance, architectural, and developer-experience dimensions.
+### Savanah Alvan Maksima · Real-time video analytics
+**Software Developer** · Sep 2024 – Oct 2025
 
-### 🏆 Highlights
+I built Go and NestJS services that processed video analytics events through Kafka. The systems included a video management platform and **TransJakarta’s driver monitoring system**, which detected signs of fatigue and seatbelt violations.
 
-- Web Development Weekly Class-Frontend & Backend Specialization — Google Developer Student Club (Dec 2023 - Feb 2024)
-- 1st Place — Competitive Programming Competition (Study Program Level, Jan 2023)
-- Technical Core Team (Web Development) — GDGoC UIN Jakarta (Oct 2023 - Apr 2025)
+<details>
+<summary><strong>More projects in monitoring, retail, and public health</strong></summary>
+
+- **CV Ghina Multiprima** · Backend Engineer Intern · Apr – Jul 2025<br>
+  Built APIs to collect and process infrastructure and application metrics across deployments using Python, FastAPI, Express.js, and Java.
+- **Toko Muvie** · Full Stack Developer · Feb – Aug 2024<br>
+  Delivered a multi-branch point-of-sale system with stock transfers and financial reporting using Go, PostgreSQL, and Vue.js.
+- **Kelurahan Priuk** · Full Stack Developer · Sep 2023 – Apr 2024<br>
+  Built and deployed a community health platform for stunting prevention with WHO Z-score assessments and nutrition guidance.
+
+</details>
+
+## Languages and tools
+
+| Area | Technologies |
+| :--- | :--- |
+| **Languages** | <a href="https://github.com/oskhar?tab=repositories&amp;language=go"><img src="assets/icons/go.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Go</a> &nbsp; <a href="https://github.com/oskhar?tab=repositories&amp;language=java"><img src="assets/icons/java.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Java</a> &nbsp; <a href="https://github.com/oskhar?tab=repositories&amp;language=typescript"><img src="assets/icons/typescript.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;TypeScript</a> &nbsp; <a href="https://github.com/oskhar?tab=repositories&amp;language=javascript"><img src="assets/icons/javascript.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;JavaScript</a> &nbsp; <a href="https://github.com/oskhar?tab=repositories&amp;language=python"><img src="assets/icons/python.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Python</a> &nbsp; <a href="https://github.com/oskhar?tab=repositories&amp;language=php"><img src="assets/icons/php.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;PHP</a> |
+| **Backend** | <img src="assets/icons/spring.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Spring&nbsp;Boot &nbsp; <img src="assets/icons/nestjs.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;NestJS &nbsp; <img src="assets/icons/nodejs.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Node.js &nbsp; <img src="assets/icons/laravel.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Laravel &nbsp; <img src="assets/icons/fastapi.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;FastAPI |
+| **Data and messaging** | <img src="assets/icons/postgresql.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;PostgreSQL &nbsp; <img src="assets/icons/mysql.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;MySQL &nbsp; <img src="assets/icons/redis.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Redis &nbsp; <img src="assets/icons/apachekafka.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Kafka |
+| **Delivery** | <img src="assets/icons/docker.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Docker &nbsp; <img src="assets/icons/jenkins.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Jenkins &nbsp; <img src="assets/icons/githubactions.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;GitHub&nbsp;Actions &nbsp; <img src="assets/icons/linux.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Linux &nbsp; <img src="assets/icons/git.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Git |
+| **Frontend** | <img src="assets/icons/react.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;React &nbsp; <img src="assets/icons/vuejs.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Vue.js &nbsp; <img src="assets/icons/vuetify.svg" width="23" height="23" align="absmiddle" alt="">&nbsp;Vuetify |
+
+I also use Express.js and Fiber for REST APIs, and Apache HTTP Server and KVM for infrastructure.
+
+## Education and community
+
+**UIN Jakarta** · Bachelor of Informatics Engineering · Sep 2022 – May 2026
+
+For my thesis, I compared a monolith with a microservices architecture that combined CQRS and event sourcing. I evaluated performance, architectural trade-offs, and developer experience in data-intensive applications.
+
+- **Web Development Core Team** · Google Developer Group on Campus, UIN Jakarta · Oct 2023 – Apr 2025
+- **Frontend and Backend Specialization** · Google Developer Student Club weekly classes · Dec 2023 – Feb 2024
+- **1st place** · Study program competitive programming competition · Jan 2023
+
+<!-- Technology logos from https://github.com/devicons/devicon. See assets/icons/LICENSE-devicon. -->

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="232" viewBox="0 0 1040 232">
+  <!-- Icons from https://github.com/lucide-icons/lucide (see LICENSE-lucide) -->
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#0c162d"/><stop offset="1" stop-color="#103a49"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#77efe0" opacity=".16"/></pattern>
+  </defs>
+  <rect width="1040" height="232" rx="18" fill="url(#bg)"/>
+  <rect x="620" width="420" height="232" rx="18" fill="url(#dots)"/>
+  <g font-family="Arial, sans-serif">
+    <text x="44" y="60" fill="#69e9cf" font-weight="bold" font-size="16" letter-spacing="3">SOFTWARE ENGINEER</text>
+    <text x="42" y="127" fill="#f6faff" font-size="44" font-weight="bold">Muhamad Oskhar Mubarok</text>
+    <text x="44" y="178" fill="#c1d8ec" font-size="22">Backend systems  ·  Cross-border payments</text>
+  </g>
+  <path d="M700 60H750Q770 60 770 80V96Q770 116 790 116H870Q890 116 890 96V80Q890 60 910 60H960 M700 172H750Q770 172 770 152V136Q770 116 790 116H870Q890 116 890 136V152Q890 172 910 172H960" fill="none" stroke="#40b4ae" stroke-width="2"/>
+  <g transform="translate(700 60)">
+    <circle r="28" fill="#10273e" stroke="#69e9cf" stroke-width="2"/>
+    <g transform="scale(1.17) translate(-12 -12)" stroke="#98ffea" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+    </g>
+  </g>
+  <g transform="translate(700 172)">
+    <circle r="28" fill="#10273e" stroke="#69e9cf" stroke-width="2"/>
+    <g transform="scale(1.17) translate(-12 -12)" stroke="#98ffea" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" />
+    </g>
+  </g>
+  <g transform="translate(830 116)">
+    <circle r="39" fill="#10273e" stroke="#69e9cf" stroke-width="2"/>
+    <g transform="scale(1.62) translate(-12 -12)" stroke="#98ffea" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+    </g>
+  </g>
+  <g transform="translate(960 60)">
+    <circle r="28" fill="#10273e" stroke="#69e9cf" stroke-width="2"/>
+    <g transform="scale(1.17) translate(-12 -12)" stroke="#98ffea" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+    </g>
+  </g>
+  <g transform="translate(960 172)">
+    <circle r="28" fill="#10273e" stroke="#69e9cf" stroke-width="2"/>
+    <g transform="scale(1.17) translate(-12 -12)" stroke="#98ffea" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+    </g>
+  </g>
+</svg>
