@@ -1,1 +1,19 @@
-17-18, 33-34, 46, 48-52, 61, 129, 135, 143, 145, 149-150, 158-159, 177-178, 401-402, 405, 416, 609, 618, 625-626, 628, 673-674
+```
+mvn dependency:copy-dependencies "-DincludeGroupIds=com.ocbcnisp.velocity.busconnect.common" "-DincludeArtifactIds=commonlib" "-DoutputDirectory=./busconnect-common"
+```
+
+Hasilnya:
+
+```
+new-timedeposit/
+└── busconnect-common/
+    └── commonlib-3.0.1-u1.jar
+```
+
+**Jika tersedia source code JAR**, ambil juga dengan perintah berikut:
+
+```
+mvn dependency:copy-dependencies "-DincludeGroupIds=com.ocbcnisp.velocity.busconnect.common" "-DincludeArtifactIds=commonlib" "-Dclassifier=sources" "-DoutputDirectory=./busconnect-common"
+```
+
+Kemudian letakkan folder `busconnect-common` sejajar dengan `new-timedeposit` agar bisa saya pelajari.
